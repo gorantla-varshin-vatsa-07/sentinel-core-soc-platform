@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "EnrichmentResult": {
+      "description": "One source's opinion about one IOC, normalised so the engine can weigh it.",
+      "properties": {
+        "source": {
+          "description": "virustotal | abuseipdb | urlhaus | wazuh | <custom>",
+          "title": "Source",
+          "type": "string"
+        },
+        "mode": {
+          "default": "mock",
+          "enum": [
+            "mock",
+            "live",
+            "local",
+            "unconfigured"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "status": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "error",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "score_hint": {
+          "anyOf": [
+            {
+              "maximum": 100,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Source-normalised maliciousness 0-100. None = no opinion (excluded from weighting).",
+          "title": "Score Hint"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "data": {
+          "additionalProperties": true,
+          "description": "Raw/trimmed source payload",
+          "title": "Data",
+          "type": "object"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "EnrichmentResult",
+      "type": "object"
+    },
+    "IOC": {
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/IOCType"
+        },
+        "value": {
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "value"
+      ],
+      "title": "IOC",
+      "type": "object"
+    },
+    "IOCType": {
+      "enum": [
+        "ip",
+        "domain",
+        "url",
+        "hash"
+      ],
+      "title": "IOCType",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "ioc": {
+      "$ref": "#/$defs/IOC"
+    },
+    "enrichment_results": {
+      "items": {
+        "$ref": "#/$defs/EnrichmentResult"
+      },
+      "title": "Enrichment Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "ioc"
+  ],
+  "title": "RiskInput",
+  "type": "object",
+  "$comment": "SOCShield risk_input v1.1 \u2014 frozen; additive optional fields only"
+}

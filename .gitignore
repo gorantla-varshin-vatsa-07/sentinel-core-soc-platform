@@ -1,0 +1,17 @@
+﻿.env
+*.db
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+uploads/
+*.apk
+*.log
+.DS_Store
+
+data/*
+!data/.gitkeep

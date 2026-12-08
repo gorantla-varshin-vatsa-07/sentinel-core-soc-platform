@@ -1,0 +1,8 @@
+.env
+data/
+reports/output/*.pdf
+**/__pycache__
+.pytest_cache
+.git
+.venv
+node_modules

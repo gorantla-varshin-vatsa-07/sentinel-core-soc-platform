@@ -1,0 +1,104 @@
+{
+  "_comment": "Deterministic mock threat intel so the pipeline is demoable with zero API keys. Unknown public IPs get a stable hash-derived profile. 203.0.113.0/24 and 198.51.100.0/24 are RFC 5737 documentation ranges used by the SOCShield simulators.",
+  "ip": {
+    "185.220.101.42": {
+      "vt_malicious": 14,
+      "vt_suspicious": 3,
+      "vt_harmless": 52,
+      "abuse_confidence": 100,
+      "abuse_reports": 2841,
+      "country": "DE",
+      "isp": "Tor exit relay (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 0
+    },
+    "45.155.205.233": {
+      "vt_malicious": 6,
+      "vt_suspicious": 2,
+      "vt_harmless": 60,
+      "abuse_confidence": 87,
+      "abuse_reports": 412,
+      "country": "NL",
+      "isp": "Bulletproof hosting (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 3
+    },
+    "103.145.13.77": {
+      "vt_malicious": 2,
+      "vt_suspicious": 1,
+      "vt_harmless": 70,
+      "abuse_confidence": 41,
+      "abuse_reports": 37,
+      "country": "VN",
+      "isp": "Regional ISP (mock)",
+      "usage_type": "Fixed Line ISP",
+      "urlhaus_urls": 0
+    },
+    "8.8.8.8": {
+      "vt_malicious": 0,
+      "vt_suspicious": 0,
+      "vt_harmless": 88,
+      "abuse_confidence": 0,
+      "abuse_reports": 0,
+      "country": "US",
+      "isp": "Google LLC",
+      "usage_type": "Content Delivery Network",
+      "urlhaus_urls": 0
+    },
+    "203.0.113.42": {
+      "vt_malicious": 12,
+      "vt_suspicious": 3,
+      "vt_harmless": 50,
+      "abuse_confidence": 96,
+      "abuse_reports": 1520,
+      "country": "ZZ",
+      "isp": "Demo attacker (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 0
+    },
+    "203.0.113.99": {
+      "vt_malicious": 9,
+      "vt_suspicious": 2,
+      "vt_harmless": 55,
+      "abuse_confidence": 88,
+      "abuse_reports": 640,
+      "country": "ZZ",
+      "isp": "Demo attacker #2 (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 0
+    },
+    "203.0.113.200": {
+      "vt_malicious": 7,
+      "vt_suspicious": 1,
+      "vt_harmless": 60,
+      "abuse_confidence": 70,
+      "abuse_reports": 90,
+      "country": "ZZ",
+      "isp": "Demo C2 (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 2
+    },
+    "198.51.100.23": {
+      "vt_malicious": 1,
+      "vt_suspicious": 1,
+      "vt_harmless": 70,
+      "abuse_confidence": 35,
+      "abuse_reports": 22,
+      "country": "ZZ",
+      "isp": "Demo scanner (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 0
+    },
+    "198.51.100.77": {
+      "vt_malicious": 3,
+      "vt_suspicious": 1,
+      "vt_harmless": 66,
+      "abuse_confidence": 60,
+      "abuse_reports": 120,
+      "country": "ZZ",
+      "isp": "Demo sprayer (mock)",
+      "usage_type": "Data Center/Web Hosting/Transit",
+      "urlhaus_urls": 0
+    }
+  }
+}

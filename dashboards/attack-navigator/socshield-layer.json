@@ -1,0 +1,65 @@
+{
+  "name": "Sentinel Core — techniques observed in incidents",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques that actually fired in Sentinel Core incidents (observed detections, not rule coverage). Generated 2026-11-06 13:44 UTC",
+  "sorting": 3,
+  "layout": {
+    "layout": "side",
+    "showName": true,
+    "showID": true
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1110",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": true,
+      "comment": "1 incident(s); latest INC-20261106-E177F2 (high)",
+      "metadata": [
+        {
+          "name": "incidents",
+          "value": "INC-20261106-E177F2"
+        }
+      ],
+      "tactic": "credential-access"
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 1,
+      "enabled": true,
+      "showSubtechniques": false,
+      "comment": "1 incident(s); latest INC-20261106-E177F2 (high)",
+      "metadata": [
+        {
+          "name": "incidents",
+          "value": "INC-20261106-E177F2"
+        }
+      ],
+      "tactic": "credential-access"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#fde68a",
+      "#f97316",
+      "#b91c1c"
+    ],
+    "minValue": 0,
+    "maxValue": 1
+  },
+  "legendItems": [
+    {
+      "label": "Seen in Sentinel Core incidents",
+      "color": "#f97316"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#0b1220",
+  "selectTechniquesAcrossTactics": true
+}

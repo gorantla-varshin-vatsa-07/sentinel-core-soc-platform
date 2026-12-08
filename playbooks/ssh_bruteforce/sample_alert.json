@@ -1,0 +1,57 @@
+{
+  "severity": 3,
+  "pretext": "WAZUH Alert",
+  "title": "Sentinel Core: SSH brute force - multiple failed logins from 185.220.101.42",
+  "text": "Oct 27 17:43:54 homelab-srv01 sshd[2211]: Failed password for root from 185.220.101.42 port 52144 ssh2",
+  "rule_id": "100101",
+  "timestamp": "2026-10-27T17:43:54.000+0000",
+  "id": "1793123034.4242",
+  "all_fields": {
+    "timestamp": "2026-10-27T17:43:54.000+0000",
+    "id": "1793123034.4242",
+    "rule": {
+      "id": "100101",
+      "level": 12,
+      "frequency": 8,
+      "description": "Sentinel Core: SSH brute force - multiple failed logins from 185.220.101.42",
+      "groups": [
+        "syslog",
+        "sshd",
+        "authentication_failures",
+        "socshield"
+      ],
+      "mitre": {
+        "id": [
+          "T1110.001"
+        ],
+        "tactic": [
+          "Credential Access"
+        ],
+        "technique": [
+          "Password Guessing"
+        ]
+      }
+    },
+    "agent": {
+      "id": "001",
+      "name": "homelab-srv01",
+      "ip": "192.168.1.20"
+    },
+    "manager": {
+      "name": "wazuh.manager"
+    },
+    "decoder": {
+      "name": "sshd",
+      "parent": "sshd"
+    },
+    "data": {
+      "srcip": "185.220.101.42",
+      "srcport": "52144",
+      "dstuser": "root",
+      "failed_attempts": 37
+    },
+    "full_log": "Oct 27 17:43:54 homelab-srv01 sshd[2211]: Failed password for root from 185.220.101.42 port 52144 ssh2",
+    "previous_output": "Oct 27 17:43:54 homelab-srv01 sshd[2211]: Failed password for root from 185.220.101.42 port 52144 ssh2\nOct 27 17:43:54 homelab-srv01 sshd[2211]: Failed password for root from 185.220.101.42 port 52144 ssh2\nOct 27 17:43:54 homelab-srv01 sshd[2211]: Failed password for root from 185.220.101.42 port 52144 ssh2\n... (33 more lines)",
+    "location": "/var/log/auth.log"
+  }
+}

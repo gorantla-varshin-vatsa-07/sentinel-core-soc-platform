@@ -1,0 +1,191 @@
+[
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:00Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50000",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:05Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50001",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:10Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50002",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:15Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50003",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:20Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50004",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:25Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50005",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:30Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50006",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:35Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50007",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:40Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50008",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:45Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50009",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:50Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50010",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4625,
+  "TimeCreated": "2026-10-21T14:00:55Z",
+  "Computer": "FS01.corp.example",
+  "Channel": "Security",
+  "ProviderName": "Microsoft-Windows-Security-Auditing",
+  "EventData": {
+   "TargetUserName": "Administrator",
+   "IpAddress": "198.51.100.61",
+   "IpPort": "50011",
+   "LogonType": "3",
+   "Status": "0xc000006d"
+  }
+ },
+ {
+  "EventID": 4720,
+  "TimeCreated": "2026-10-21T14:03:00+00:00",
+  "Computer": "DC01.corp.example",
+  "Channel": "Security",
+  "EventData": {
+   "TargetUserName": "helpdesk2",
+   "SubjectUserName": "svc-temp"
+  }
+ },
+ {
+  "EventID": 4732,
+  "TimeCreated": "2026-10-21T14:03:30+00:00",
+  "Computer": "DC01.corp.example",
+  "Channel": "Security",
+  "EventData": {
+   "MemberName": "CN=helpdesk2,OU=Users,DC=corp",
+   "TargetUserName": "Administrators",
+   "SubjectUserName": "svc-temp"
+  }
+ }
+]

@@ -1,0 +1,72 @@
+# SOCShield — Docker deployment.  docker compose up -d --build   (add --profile demo to fire one simulation)
+# All configuration comes from .env (copy .env.example). Mock mode works with zero API keys.
+# Ports are published on 127.0.0.1 only; put a TLS reverse proxy in front for remote access.
+name: socshield
+
+x-app: &app
+  build: .
+  image: socshield:latest
+  env_file: .env
+  restart: unless-stopped
+  user: "10001:10001"
+  read_only: true
+  tmpfs: ["/tmp"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: ["ALL"]
+  volumes:
+    - socshield-data:/data
+    - socshield-reports:/app/reports/output
+    - socshield-layers:/app/dashboards/attack-navigator
+
+services:
+  risk-engine:
+    <<: *app
+    command: ["sh", "-c", "uvicorn riskengine.service:app --host $${RISK_ENGINE_HOST} --port $${RISK_ENGINE_PORT}"]
+    expose: ["${RISK_ENGINE_PORT:-8081}"]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['RISK_ENGINE_PORT']+'/health')\""]
+      interval: 10s
+      retries: 12
+
+  portal:
+    <<: *app
+    command: ["sh", "-c", "uvicorn socportal.main:app --host $${PORTAL_HOST} --port $${PORTAL_PORT}"]
+    ports: ["127.0.0.1:${PORTAL_PORT:-8080}:${PORTAL_PORT:-8080}"]
+    depends_on:
+      risk-engine: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PORTAL_PORT']+'/health/ready')\""]
+      interval: 10s
+      retries: 12
+
+  playbook-runner:
+    <<: *app
+    command: ["sh", "-c", "uvicorn socplaybooks.runner:app --host $${PLAYBOOK_RUNNER_HOST} --port $${PLAYBOOK_RUNNER_PORT}"]
+    # Published on localhost so a Wazuh manager on this host can post to /hooks/shuffle.
+    ports: ["127.0.0.1:${PLAYBOOK_RUNNER_PORT:-8082}:${PLAYBOOK_RUNNER_PORT:-8082}"]
+    # REAL iptables (RESPONSE_ADAPTER=runner + IPTABLES_MODE=live) on a Linux host only, after review:
+    #   user: "0:0"
+    #   network_mode: host
+    #   cap_add: [NET_ADMIN, NET_RAW]
+    depends_on:
+      portal: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request,os;urllib.request.urlopen('http://127.0.0.1:'+os.environ['PLAYBOOK_RUNNER_PORT']+'/health')\""]
+      interval: 10s
+      retries: 12
+
+  # Fires one synthetic (benign) SSH brute-force alert through the Shuffle-compatible webhook, then exits.
+  attacker-sim:
+    <<: *app
+    restart: "no"
+    profiles: ["demo"]
+    environment:
+      SIM_RUNNER_HOST: playbook-runner
+    command: ["python", "scripts/simulate_bruteforce.py"]
+    depends_on:
+      playbook-runner: {condition: service_healthy}
+
+volumes:
+  socshield-data:
+  socshield-reports:
+  socshield-layers:

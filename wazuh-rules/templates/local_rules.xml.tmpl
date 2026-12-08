@@ -1,0 +1,32 @@
+<!--
+  Sentinel Core custom Wazuh rules. Rendered from this template by scripts/render_wazuh_config.py
+  using values from .env (${SSH_BRUTEFORCE_FREQUENCY}, ${SSH_BRUTEFORCE_TIMEFRAME}).
+  Install: copy rendered wazuh-rules/local_rules.xml to /var/ossec/etc/rules/local_rules.xml
+  then: /var/ossec/bin/wazuh-control restart   (or restart the wazuh.manager container)
+  Rule ID range 100100-100199 is reserved for Sentinel Core.
+-->
+<group name="socshield,sshd,authentication_failures,">
+
+  <!-- T1110.001: many failed passwords from one source IP (parent 5760 = sshd authentication failed) -->
+  <rule id="100101" level="12" frequency="${SSH_BRUTEFORCE_FREQUENCY}" timeframe="${SSH_BRUTEFORCE_TIMEFRAME}">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>Sentinel Core: SSH brute force - multiple failed logins from $(srcip)</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>socshield_playbook_ssh_bruteforce,pci_dss_10.2.4,pci_dss_11.4,gdpr_IV_35.7.d,nist_800_53_SI.4,</group>
+  </rule>
+
+  <!-- T1110: repeated attempts against non-existent users (parent 5710 = attempt to login using a non-existent user) -->
+  <rule id="100102" level="10" frequency="${SSH_BRUTEFORCE_FREQUENCY}" timeframe="${SSH_BRUTEFORCE_TIMEFRAME}">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_srcip />
+    <description>Sentinel Core: SSH user enumeration / brute force against invalid users from $(srcip)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>socshield_playbook_ssh_bruteforce,pci_dss_10.2.4,nist_800_53_SI.4,</group>
+  </rule>
+
+</group>

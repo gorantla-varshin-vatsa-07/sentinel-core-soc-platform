@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<!-- UTF-8 guard: this file must keep non-cp1252 characters such as “ and ” (see tests/test_regression_utf8.py). -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel Core — Automated Threat Detection and Response</title>
+  <meta name="description" content="Sentinel Core security operations console">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=2.1.0">
+  <link rel="stylesheet" href="/static/style.css?v=2.1.0">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="login-card" autocomplete="on" aria-labelledby="login-title">
+      <div class="brand big"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 4 6.5v8.6c0 7.3 5 13.4 12 14.9 7-1.5 12-7.6 12-14.9V6.5L16 2Z" fill="#2563EB"/><path d="M16 5.2 7 8.6v6.5c0 5.6 3.8 10.4 9 11.7 5.2-1.3 9-6.1 9-11.7V8.6l-9-3.4Z" fill="#1E3A5F"/><circle cx="16" cy="15.5" r="4.2" fill="none" stroke="#93C5FD" stroke-width="1.8"/><circle cx="16" cy="15.5" r="1.4" fill="#fff"/></svg><div><div class="name" id="login-title">Sentinel Core</div><div class="tag">Automated Threat Detection and Response</div></div></div>
+      <p class="muted">Sign in to the security operations console.</p>
+      <label>Username<input id="lu" name="username" autocomplete="username" required></label>
+      <label>Password<input id="lp" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary wide" type="submit">Sign in</button>
+      <div id="login-err" class="err hidden" role="alert"></div>
+      <p class="muted small">First run: the admin password is in <span class="mono">data/initial_admin_password.txt</span> unless ADMIN_PASSWORD is set in .env.</p>
+    </form>
+  </div>
+
+  <div id="app" class="hidden">
+    <aside class="side">
+      <div class="brand" title="Sentinel Core — Automated Threat Detection and Response"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 2 4 6.5v8.6c0 7.3 5 13.4 12 14.9 7-1.5 12-7.6 12-14.9V6.5L16 2Z" fill="#2563EB"/><path d="M16 5.2 7 8.6v6.5c0 5.6 3.8 10.4 9 11.7 5.2-1.3 9-6.1 9-11.7V8.6l-9-3.4Z" fill="#1E3A5F"/><circle cx="16" cy="15.5" r="4.2" fill="none" stroke="#93C5FD" stroke-width="1.8"/><circle cx="16" cy="15.5" r="1.4" fill="#fff"/></svg><div><div class="name">Sentinel Core</div><div class="tag">Threat Detection &amp; Response</div></div></div>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#/overview" data-r="overview">Overview</a>
+        <a href="#/ingest" data-r="ingest">Ingestion Center</a>
+        <a href="#/incidents" data-r="incidents">Incident Queue</a>
+        <a href="#/rules" data-r="rules">Detection Rules</a>
+        <a href="#/playbooks" data-r="playbooks">Playbooks <span id="nav-appr" class="pill hidden" aria-label="pending approvals"></span></a>
+        <a href="#/hosts" data-r="hosts">Hosts &amp; Sources</a>
+        <a href="#/reports" data-r="reports">Reports &amp; Metrics</a>
+        <a href="#/settings" data-r="settings">Settings</a>
+        <a href="#/audit" data-r="audit">Audit Log</a>
+      </nav>
+      <div class="side-foot">
+        <div id="who" class="small muted"></div>
+        <button id="logout" class="btn small">Sign out</button>
+      </div>
+    </aside>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <div id="modal" class="modal hidden"><div class="modal-card" role="dialog" aria-modal="true"><button class="close" id="modal-close" aria-label="Close">&times;</button><div id="modal-body"></div></div></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/static/app.js?v=2.1.0"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<!--
+  Paste inside <ossec_config> in /var/ossec/etc/ossec.conf on the Wazuh manager.
+  Uses Wazuh's built-in `shuffle` integration. Rendered from .env by scripts/render_wazuh_config.py.
+  In demo mode SHUFFLE_WEBHOOK_URL points at the Sentinel Core runner's Shuffle-compatible hook.
+-->
+<integration>
+  <name>shuffle</name>
+  <hook_url>${SHUFFLE_WEBHOOK_URL}</hook_url>
+  <rule_id>${SSH_BRUTEFORCE_RULE_IDS}</rule_id>
+  <alert_format>json</alert_format>
+</integration>

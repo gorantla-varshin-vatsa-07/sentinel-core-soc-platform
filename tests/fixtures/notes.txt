@@ -1,0 +1,3 @@
+Oct 25 08:00:01 app-srv02 useradd[5101]: new user: name=svc-backup2, UID=1007
+Oct 25 08:00:41 app-srv02 usermod[5120]: add 'svc-backup2' to group 'sudo'
+Oct 25 08:01:30 app-srv02 sudo:  svc-backup2 : TTY=pts/1 ; PWD=/tmp ; USER=root ; COMMAND=/bin/bash
